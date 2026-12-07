@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StudySprint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <p>STUDYSPRINT</p>
+        <h1>Make today count.</h1>
+        <p>Your focused space for building a better study habit.</p>
+
+        <section>
+            <h2>Today’s study plan</h2>
+            <p class="progress-count">
+    {{ completed_count }} of {{ total_count }} tasks complete
+</p>
+
+
+            <form method="post">
+                <label for="task">Add a study task</label>
+                <input id="task" name="task" type="text" placeholder="e.g. Review biology notes" required>
+                <button type="submit">Add task</button>
+            </form>
+
+            {% if tasks %}
+    <ul class="task-list">
+
+        {% for task in tasks %}
+          <li class="task-item {% if task[2] %}is-complete{% endif %}">
+    <span class="task-text">{{ task[1] }}</span>
+
+    <div class="task-actions">
+        <form method="post" action="{{ url_for('toggle_task', task_id=task[0]) }}">
+            <button class="complete-button" type="submit">
+                {% if task[2] %}Undo{% else %}Mark complete{% endif %}
+            </button>
+        </form>
+
+        <form method="post" action="{{ url_for('delete_task', task_id=task[0]) }}">
+            <button class="delete-button" type="submit">Delete</button>
+        </form>
+    </div>
+</li>
+
+
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No study sessions yet. Add your first task above.</p>
+{% endif %}
+
+        </section>
+    </main>
+</body>
+</html>
+
